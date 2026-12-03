@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser tests — Lig-EN</title>
+  <meta name="description" content="In-browser verification of the Lig-EN ligatures.">
+  <link rel="stylesheet" href="demo/style.css">
+  <link rel="stylesheet" href="demo/test.css">
+  <script src="demo/ligatures.js" defer></script>
+  <script src="demo/test.js" defer></script>
+</head>
+<body>
+  <header class="hero test-hero">
+    <p class="eyebrow"><a href="index.html">← Lig-EN</a> · verification</p>
+    <h1 class="test-title">Browser tests</h1>
+    <p class="lede">
+      Each example is measured at 64 px with <code class="mono">"liga" 1</code>
+      and <code class="mono">"liga" 0</code>. A ligature must make the word at
+      least 3 % narrower. The historical layer is exercised by the Python tests;
+      the section below shows it live.
+    </p>
+    <div class="status-card" id="status" aria-live="polite">
+      <span class="dot loading" id="status-dot"></span>
+      <span id="status-text">Loading the font…</span>
+    </div>
+  </header>
+
+  <main class="test-main">
+    <section class="scores">
+      <div class="score"><strong id="score">—</strong><span>ligatures active</span></div>
+      <button id="run" class="button" type="button">Run again</button>
+    </section>
+
+    <section>
+      <h2>The twenty-eight ligatures</h2>
+      <div class="table-wrap">
+        <table class="test-table">
+          <thead>
+            <tr>
+              <th scope="col">Spelling</th>
+              <th scope="col">Example</th>
+              <th scope="col">Width 1 / 0</th>
+              <th scope="col">Delta</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Historical layer</h2>
+      <p class="section-lede">
+        These examples use <code class="mono">"ss09" 1</code>: thorn for
+        <em>th</em>, yogh for <em>gh</em>, wynn for <em>w</em>, long s for a
+        non-final <em>s</em>.
+      </p>
+      <ul class="historical-list historical">
+        <li>þink, þe, niȝt, ƿater, ſee, ſons, iſland</li>
+      </ul>
+      <p class="hint">
+        Covered by <code class="mono">tests/test_font.py</code>; the browser
+        cannot inspect glyph identities from CSS.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Lig-EN</strong> — browser tests. <a href="index.html">Back to the demo</a>.</p>
+  </footer>
+</body>
+</html>

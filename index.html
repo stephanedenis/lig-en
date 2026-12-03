@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lig-EN — one symbol, one sound</title>
+  <meta name="description" content="Lig-EN, an English web font of sound ligatures, with a historical layer: thorn, yogh, wynn and long s.">
+  <link rel="stylesheet" href="demo/style.css">
+  <script src="demo/ligatures.js" defer></script>
+  <script src="demo/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">English web font</p>
+    <h1 class="wordmark">Lig-EN</h1>
+    <p class="tagline">One symbol, one sound.</p>
+    <p class="lede">
+      Twenty-eight English spellings that note a single sound — <span class="mono">th</span>,
+      <span class="mono">sh</span>, <span class="mono">ea</span>,
+      <span class="mono">igh</span>, <span class="mono">tion</span>… — are fused
+      into one glyph. The <strong>historical</strong> layer brings back the
+      letters that limited typography erased: thorn <span class="glyph">þ</span>,
+      yogh <span class="glyph">ȝ</span>, wynn <span class="glyph">ƿ</span>,
+      long s <span class="glyph">ſ</span>.
+    </p>
+    <div class="controls">
+      <label class="switch">
+        <input type="checkbox" id="liga" checked>
+        <span>Ligatures</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="history">
+        <span>Historical</span>
+      </label>
+      <label class="range">
+        <span>Size <output id="size-value">28</output> px</span>
+        <input type="range" id="size" min="16" max="64" value="28">
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="specimen">
+      <div class="specimen-text" id="sample" contenteditable="true" spellcheck="false">
+        The quick brown fox jumps over the lazy dog. She thinks the night is
+        bright, and the wheat grows near the house. The nation's vision of
+        nature is clear: read, see, moon, out, cow, coin, boy, rain, day, boat,
+        autumn, saw, new, field, catch, bridge.
+      </div>
+      <p class="hint">Editable text. The toggles recompose it live.</p>
+    </section>
+
+    <section>
+      <h2>The twenty-eight ligatures</h2>
+      <p class="section-lede">
+        The modern column uses <span class="mono">liga</span>; the historical
+        column adds <span class="mono">ss09</span>. The sound column is a
+        simplified IPA transcription.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Spelling</th>
+              <th scope="col">Sound</th>
+              <th scope="col">Example</th>
+              <th scope="col">Modern</th>
+              <th scope="col">Historical</th>
+            </tr>
+          </thead>
+          <tbody id="ligatures"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="usage">
+      <h2>Use it</h2>
+      <pre><code>@font-face {
+  font-family: "Lig-EN";
+  src: url("dist/LigEN-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.modern {
+  font-family: "Lig-EN", system-ui, sans-serif;
+  font-feature-settings: "liga" 1;
+}
+
+.historical {
+  font-family: "Lig-EN", system-ui, sans-serif;
+  font-feature-settings: "liga" 1, "ss09" 1;
+}</code></pre>
+      <p>
+        The historical layer turns <span class="mono">think</span> into
+        <span class="historical-inline">þink</span>, <span class="mono">night</span>
+        into <span class="historical-inline">niȝt</span>,
+        <span class="mono">water</span> into <span class="historical-inline">ƿater</span>,
+        and a non-final <span class="mono">s</span> into
+        <span class="historical-inline">ſ</span>.
+      </p>
+    </section>
+
+    <section class="notes">
+      <h2>The historical letters</h2>
+      <ul>
+        <li><strong>Thorn þ</strong> wrote /θ/ and /ð/; it disappeared when
+          early typefaces lacked the glyph and printers used <span class="mono">th</span>.</li>
+        <li><strong>Yogh ȝ</strong> wrote several sounds, including the
+          <span class="mono">gh</span> of <em>night</em> and <em>though</em>.</li>
+        <li><strong>Wynn ƿ</strong> wrote /w/; it was replaced by
+          <span class="mono">w</span>.</li>
+        <li><strong>Long s ſ</strong> was the non-final form of
+          <span class="mono">s</span>; it vanished when typewriters and
+          limited type cases kept only the short form.</li>
+      </ul>
+      <p class="hint">
+        The historical layer is a stylistic set: the underlying text is never
+        changed. It applies to lowercase only and keeps the modern digraphs it
+        does not rewrite (<em>sh</em> becomes <em>ſh</em>, while <em>ch</em>
+        stays <em>ch</em>).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>Lig-EN</strong> 0.1 — derived from
+      <a href="https://github.com/rsms/inter">Inter</a> (SIL OFL 1.1).
+      Code under MIT. <a href="test.html">Browser tests</a>.
+    </p>
+  </footer>
+</body>
+</html>

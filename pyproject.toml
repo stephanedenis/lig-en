@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lig-en"
+version = "0.1.0"
+description = "Lig-EN — an English web font of sound ligatures, with a historical layer."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Stéphane Denis" }]
+license = { text = "MIT for code, SIL OFL 1.1 for the font" }
+dependencies = [
+  "fonttools>=4.50",
+  "brotli>=1.1",
+  "skia-pathops>=0.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "uharfbuzz>=0.40"]
+
+[project.urls]
+Homepage = "https://github.com/stephanedenis/lig-en"
+Demo = "https://stephanedenis.github.io/lig-en/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
