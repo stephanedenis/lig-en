@@ -117,6 +117,20 @@ The files are in [`dist/`](dist/): `LigEN-Regular.woff2` (42 Kio) and
 `LigEN-Regular.ttf` (116 Kio). The font is subsetted to Latin, punctuation and
 the historical glyphs.
 
+### Bilingual
+
+The two projects are separate families. For mixed text, switch the family with
+the language:
+
+```css
+:lang(fr) { font-family: "Lig-FR", system-ui, sans-serif; }
+:lang(en) { font-family: "Lig-EN", system-ui, sans-serif; }
+```
+
+The document or fragment language (`<html lang="fr">`, `<span lang="en">`)
+selects the rule; `font-family` then decides which ligature table is used. Each
+family knows only its own: `lang` alone does not switch the ligatures.
+
 ## Build and test
 
 Python ≥ 3.10. No network access is needed: Inter is in `assets/`.
