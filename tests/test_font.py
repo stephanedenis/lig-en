@@ -128,7 +128,7 @@ def test_family_names(font: TTFont) -> None:
 
 
 def test_version(font: TTFont) -> None:
-    assert font["head"].fontRevision == pytest.approx(0.1, abs=0.001)
+    assert font["head"].fontRevision == pytest.approx(0.2, abs=0.001)
 
 
 def test_features_exist(font: TTFont) -> None:

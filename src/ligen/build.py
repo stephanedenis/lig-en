@@ -15,14 +15,17 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pathops
+
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.tables.otTables import FeatureRecord
 from fontTools.varLib.instancer import instantiateVariableFont
 
-from .geometry import overlap_offsets, union_glyph
+from .geometry import Geometry, overlap_offsets, union_glyph
 from .table import LIGATURES, sorted_for_feature
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +34,7 @@ DIST = ROOT / "dist"
 
 FAMILY = "Lig-EN"
 STYLE = "Regular"
-VERSION = "0.100"
+VERSION = "0.200"
 PS_NAME = "LigEN-Regular"
 
 #: Feature tag of the historical layer (Inter already uses ss01–ss08).
@@ -126,22 +129,105 @@ def rename(font: TTFont) -> None:
     font["OS/2"].achVendID = "LIGF"
 
 
+#: Letters whose aperture stays open in a fused ligature.
+APERTURE_FIRST = frozenset({"c", "e"})
+APERTURE_GAP = 60
+APERTURE_BRIDGE_Y = 90
+APERTURE_BRIDGE_THICKNESS = 90
+
+
+def _nearest_y(profile: dict[int, tuple[float, float]], target: int) -> int:
+    return min(profile, key=lambda y: abs(y - target))
+
+
+def _capsule_path(x0: float, x1: float, y: float, thickness: float):
+    import math
+
+    radius = thickness / 2
+    points = []
+    for index in range(13):
+        angle = -math.pi / 2 + index * math.pi / 12
+        points.append((x1 + radius * math.cos(angle), y + radius * math.sin(angle)))
+    for index in range(13):
+        angle = math.pi / 2 + index * math.pi / 12
+        points.append((x0 + radius * math.cos(angle), y + radius * math.sin(angle)))
+    path = pathops.Path()
+    path.moveTo(*points[0])
+    for point in points[1:]:
+        path.lineTo(*point)
+    path.close()
+    return path
+
+
+def _aperture_glyph(glyph_set, glyf, sequence, geometries, x_height, hmtx):
+    """Fuse the first pair with an open aperture and a foot bridge."""
+    first = geometries[sequence[0]]
+    second = geometries[sequence[1]]
+    y_top = _nearest_y(first.profile, int(0.82 * x_height))
+    second_left = second.profile[_nearest_y(second.profile, y_top)][0]
+    offsets = [0, round(first.profile[y_top][1] + APERTURE_GAP - second_left)]
+    for index in range(2, len(sequence)):
+        offsets.append(
+            offsets[-1]
+            + glyf[sequence[index - 1]].xMax
+            - glyf[sequence[index]].xMin
+            - 120
+        )
+
+    y_bridge = _nearest_y(first.profile, APERTURE_BRIDGE_Y)
+    y_bridge_second = _nearest_y(second.profile, y_bridge)
+    left = first.profile[y_bridge][1] - 10
+    right = second.profile[y_bridge_second][0] + offsets[1] + 10
+    x0, x1 = min(left, right), max(left, right)
+    bridge = _capsule_path(x0, x1, y_bridge, APERTURE_BRIDGE_THICKNESS)
+
+    paths = []
+    for name, dx in zip(sequence, offsets):
+        path = pathops.Path()
+        glyph_set[name].draw(path.getPen(glyphSet=glyph_set))
+        if dx:
+            path = path.transform(1, 0, 0, 1, dx, 0)
+        paths.append(path)
+    paths.append(bridge)
+
+    merged = paths[0]
+    for path in paths[1:]:
+        merged = pathops.op(merged, path, pathops.PathOp.UNION)
+    pen = TTGlyphPen(None)
+    merged.draw(pen)
+    glyph = pen.glyph()
+    glyph.recalcBounds(glyf)
+    return glyph, offsets[-1] + hmtx[sequence[-1]][0]
+
+
 def add_ligature_glyphs(font: TTFont) -> None:
     """Fuse the letters of each spelling into a single clean contour."""
     glyf = font["glyf"]
     hmtx = font["hmtx"]
     glyph_set = font.getGlyphSet()
+    x_height = font["OS/2"].sxHeight
+    geometries: dict[str, Geometry] = {}
+
+    def geometry(name: str) -> Geometry:
+        if name not in geometries:
+            if name not in glyf:
+                raise KeyError(f"missing base glyph: {name}")
+            geometries[name] = Geometry(glyph_set, name, x_height)
+        return geometries[name]
+
     for lig in LIGATURES:
         for base in lig.sequence:
-            if base not in glyf:
-                raise KeyError(f"missing base glyph: {base}")
-        offsets = overlap_offsets(glyf, lig.sequence, 120)
-        glyph = union_glyph(glyph_set, lig.sequence, offsets, glyf)
+            geometry(base)
+        if lig.sequence[0] in APERTURE_FIRST:
+            glyph, advance = _aperture_glyph(
+                glyph_set, glyf, lig.sequence, geometries, x_height, hmtx
+            )
+        else:
+            offsets = overlap_offsets(glyf, lig.sequence, 120)
+            glyph = union_glyph(glyph_set, lig.sequence, offsets, glyf)
+            advance = offsets[-1] + hmtx[lig.sequence[-1]][0]
         glyf[lig.glyph] = glyph
-        hmtx[lig.glyph] = (
-            offsets[-1] + hmtx[lig.sequence[-1]][0],
-            glyph.xMin,
-        )
+        hmtx[lig.glyph] = (advance, glyph.xMin)
 
 
 def feature_text() -> str:

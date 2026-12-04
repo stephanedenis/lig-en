@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lig-en"
-version = "0.1.0"
+version = "0.2.0"
 description = "Lig-EN — an English web font of sound ligatures, with a historical layer."
 readme = "README.md"
 requires-python = ">=3.10"
