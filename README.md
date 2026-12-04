@@ -20,6 +20,14 @@ letters that limited typography erased — thorn **þ** for `th`, yogh **ȝ** fo
 
 This is the English sibling of [Lig-FR](https://github.com/stephanedenis/lig-fr).
 
+> **A matter of taste.** Some will call this **heresy**: touching the letters,
+> fusing what spelling separates, replacing sequences with symbols. Others will
+> find it **practical**: one sound, one sign, less ambiguity on the page.
+>
+> Take the time to see what this **free and open** font can bring. If you do not
+> like it, feel free to propose variants with your own improvements: the project
+> is open, the files are there, and disagreement often makes the best ideas.
+
 ## The twenty-eight ligatures
 
 | Spelling | Sound | Example | |
