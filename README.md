@@ -17,6 +17,8 @@ letters that limited typography erased — thorn **þ** for `th`, yogh **ȝ** fo
 
 > **Demo:** <https://stephanedenis.github.io/lig-en/>
 > **Browser tests:** <https://stephanedenis.github.io/lig-en/test.html>
+> **Family:** <https://stephanedenis.github.io/fonofonts/> — the three Lig
+> fonts (fr, en, zh) in one place.
 
 This is the English sibling of [Lig-FR](https://github.com/stephanedenis/lig-fr).
 
