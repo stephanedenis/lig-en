@@ -127,6 +127,38 @@
       </p>
     </section>
 
+    <section class="install" id="install">
+      <h2>Install the font</h2>
+      <p class="section-lede">One TrueType file under the SIL OFL 1.1. Once
+        installed, it is available to every application.</p>
+      <ol class="install-steps">
+        <li>
+          <strong>Download</strong> —
+          <a href="dist/LigEN-Regular.ttf" download>LigEN-Regular.ttf</a>.
+        </li>
+        <li>
+          <strong>Linux</strong> — in a terminal:
+          <pre><code>mkdir -p ~/.local/share/fonts
+cp LigEN-Regular.ttf ~/.local/share/fonts/
+fc-cache -f -v</code></pre>
+        </li>
+        <li>
+          <strong>macOS</strong> — drag the file into
+          <code>~/Library/Fonts</code>, or double-click it and choose
+          “Install Font”.
+        </li>
+        <li>
+          <strong>Windows</strong> — right-click the file → “Install” (or
+          “Install for all users”).
+        </li>
+        <li>
+          <strong>Use it</strong> — in CSS:
+          <code>font-family: "Lig-EN";</code>. In Chrome:
+          Settings → Appearance → Customize fonts.
+        </li>
+      </ol>
+    </section>
+
     <section class="parti-pris">
       <h2>A matter of taste</h2>
       <p>Some will call this <strong>heresy</strong>: touching the letters,

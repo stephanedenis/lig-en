@@ -264,3 +264,15 @@ footer p {
 .lang-switch a { color: var(--muted); }
 .lang-switch a:hover { color: var(--ink); }
 .lang-switch span[aria-current="page"] { background: var(--accent); color: #fff; }
+
+/* ---------- installing the font ---------- */
+.install-steps { margin: 1rem 0 0; padding-left: 1.2rem; max-width: 56rem; }
+.install-steps li { margin-bottom: 1rem; }
+.install-steps pre {
+  margin: 0.5rem 0 0; padding: 0.9rem 1.1rem; overflow-x: auto;
+  border-radius: 10px; background: #191712; color: #f4ede1;
+  font-size: 0.82rem; line-height: 1.55;
+}
+.install-steps code {
+  font-family: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", monospace;
+}
